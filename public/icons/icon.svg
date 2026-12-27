@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Krikbuzz Live">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2236"/>
+      <stop offset="100%" stop-color="#06111c"/>
+    </linearGradient>
+    <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="40" fill="url(#bg)"/>
+  <circle cx="96" cy="96" r="56" fill="url(#ball)"/>
+  <path d="M58 58 Q96 96 134 134" fill="none" stroke="#ecfdf5" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <path d="M67 49 Q105 87 143 125" fill="none" stroke="#ecfdf5" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round" opacity="0.7"/>
+  <path d="M49 67 Q87 105 125 143" fill="none" stroke="#ecfdf5" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="144" cy="48" r="14" fill="#ef4444"/>
+  <circle cx="144" cy="48" r="20" fill="none" stroke="#ef4444" stroke-width="3" opacity="0.45"/>
+</svg>

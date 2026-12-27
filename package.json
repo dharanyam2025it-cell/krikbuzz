@@ -1,0 +1,35 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "description": "Real-time mobile-first cricket match centre with AI commentary, grounded Q&A, predictions, moderated fan chat, and Redis-scalable WebSockets.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --no-warnings=ExperimentalWarning --watch server/index.js",
+    "build": "vite build",
+    "start": "node --no-warnings=ExperimentalWarning server/index.js",
+    "test": "node --no-warnings=ExperimentalWarning --test tests/cricket.test.js tests/predictions.test.js tests/ai.test.js tests/contract.test.js tests/load-ws.test.js",
+    "test:unit": "node --no-warnings=ExperimentalWarning --test tests/cricket.test.js tests/predictions.test.js tests/ai.test.js",
+    "test:contract": "node --no-warnings=ExperimentalWarning --test tests/contract.test.js",
+    "test:load": "node --no-warnings=ExperimentalWarning --test tests/load-ws.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ioredis": "^5.6.1",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "lucide-react": "^0.487.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.4",
+    "vite": "^6.2.6"
+  }
+}

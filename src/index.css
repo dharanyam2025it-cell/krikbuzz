@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --kb-bg: #07111a;
+  --kb-surface: #0c1a27;
+  --kb-surface-2: #112436;
+  --kb-border: rgba(148, 163, 184, 0.14);
+}
+
+html,
+body {
+  background-color: var(--kb-bg);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -15%, rgba(16, 185, 129, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 95% 10%, rgba(56, 189, 248, 0.08), transparent 65%);
+  background-attachment: fixed;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Broadcast scrollbar */
+.kb-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.kb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.kb-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+.kb-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
+}
+
+@keyframes ballPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ball-pop {
+  animation: ballPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes flashScore {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-score-flash {
+  animation: flashScore 0.7s ease-out;
+}
+
+@keyframes flashWicket {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 22px rgba(239, 68, 68, 0);
+  }
+}
+
+.animate-wicket-flash {
+  animation: flashWicket 0.9s ease-out;
+}
+
+/* Hide scrollbars cleanly for horizontal tab strip on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

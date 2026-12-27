@@ -49,11 +49,20 @@ async function request(path, { method = 'GET', body, token } = {}) {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const fallbackMsg =
-      res.status >= 500 && !data?.error
-        ? `Cannot reach API server (${res.status}). Start the backend with "npm start" (http://localhost:3000) or run "npm run dev:server".`
-        : `Request failed (${res.status})`;
-    throw new ApiError(data?.error || fallbackMsg, res.status, data);
+    const rawErr = data?.error;
+    const errorMsg =
+      typeof rawErr === 'string'
+        ? rawErr
+        : typeof rawErr?.message === 'string'
+          ? rawErr.message
+          : rawErr && typeof rawErr === 'object'
+            ? JSON.stringify(rawErr)
+            : typeof data?.message === 'string'
+              ? data.message
+              : res.status >= 500
+                ? `Cannot reach API server (${res.status}). Start the backend with "npm start" (http://localhost:3000) or run "npm run dev:server".`
+                : `Request failed (${res.status})`;
+    throw new ApiError(errorMsg, res.status, data);
   }
   return data;
 }
